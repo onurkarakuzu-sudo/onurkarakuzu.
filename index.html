@@ -101,6 +101,7 @@ body.tilt #ctrl .lr{visibility:hidden}
 <div class="g"><button class="k rev" data-k="down" aria-label="Fren ve geri">GERİ</button><button class="k gas" data-k="up" aria-label="Gaz">GAZ</button></div>
 </div>
 <div id="util">
+<button class="u" id="bSave" aria-label="Oyunu kaydet (K)"><svg viewBox="0 0 24 24"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg></button>
 <button class="u" id="bCam" aria-label="Kamera açısını değiştir (C)"><svg viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
 <button class="u" id="bHaz" aria-label="Dörtlü flaşör (Shift)"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 9l4 7H8z"/></svg></button>
 <button class="u" id="bTilt" aria-label="Telefonu eğerek sür"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3.5 10h6.5M14 10h6.5M12 14v7"/></svg></button>
@@ -393,7 +394,7 @@ let S;
 function freshState(veh){const st={};Object.keys(DRUG).forEach(k=>st[k]=DRUG[k][1]>200?1:2);st.eldiven=20;st.sperma=3;st.kaygan=3;
 return{money:12000,rep:3,day:1,t:480,fuel:45,stock:st,calls:[],pets:[],buyers:[],later:[],car:{x:START.x,z:START.z,h:START.h},stats:{earn:0,spent:0,cases:0,dead:0},nextCall:485,nextPet:540,nextBuyer:510,seq:1,target:null,wx:'gunes',wxPrev:'gunes',wxT:0,wxUntil:560,snow:0,veh:veh||'pikap'}}
 const KEY='vetBirkan2';
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
 function loadSaved(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){return null}}
 
 /* ---------- Three.js sahne ---------- */
@@ -967,12 +968,15 @@ function hud(){$('hMoney').textContent=tl(S.money);$('hTime').textContent=`Gün 
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 setInterval(()=>{if(running)save()},5000);
+const saveB=()=>{if(running)toast(save()?'Oyun kaydedildi. Kapatsan da kaldığın yerden devam edersin.':'Bu tarayıcı kayda izin vermiyor. Gizli sekmedeysen normal sekmede aç.')};
+$('bSave').onclick=e=>{saveB();e.currentTarget.blur()};addEventListener('keydown',e=>{if(e.code==='KeyK'&&!e.repeat)saveB()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)save()});addEventListener('pagehide',()=>{if(running)save()});
 
 function start(st){S=st;const f=freshState();S.stock=Object.assign(f.stock,S.stock);S.later??=[];S.veh??='pikap';S.calls.forEach(c=>{c.hp??=100;if(c.deadline==null)c.deadline=1e9});S.pets.forEach(p=>p.hp??=100);S.stats.dead??=0;
   setVehicle(S.veh);camVis();syncMarkers();camPos.set(S.car.x,heightAt(S.car.x,S.car.z)+30,S.car.z+30);carY=heightAt(S.car.x,S.car.z);$('title').style.display='none';document.body.classList.add('run');running=true;modal=false;
   if(S.t>=1200)endDay();else toast(S.day===1&&S.t<490?'Hoş geldin Birkan Hocam! Telefon birazdan çalar, sağdaki oku takip et. C: kamera, Space: fren, Shift: dörtlü.':'Kaldığın yerden devam.')}
 function boot(d){const saved=(d&&d.S)||loadSaved();if(saved){$('bCont').hidden=false;$('bCont').onclick=()=>start(Object.assign(freshState(),saved))}
-  $('bNew').onclick=()=>openGarage(true);if(d&&d.S&&d.run)start(Object.assign(freshState(),d.S))}
+  let sure=!saved;$('bNew').onclick=()=>{if(!sure){sure=true;$('bNew').textContent='Kayıt silinecek, emin misin?';return}openGarage(true)};if(d&&d.S&&d.run)start(Object.assign(freshState(),d.S))}
 window.claude?.hot?.snapshot?.(()=>({S,run:running}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 requestAnimationFrame(loop);

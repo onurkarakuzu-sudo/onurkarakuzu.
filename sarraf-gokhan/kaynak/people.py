@@ -278,6 +278,9 @@ C={
 'm3':dict(g='m',age=.92,mu=.4,we=.5,skin=O,ten=[.93,.85,.77],suit='male_casualsuit05',col=dict(j='#585c50',c='#a9aeb4',p='#4a4238'),shoe='shoes03',hat=1,hc='#bdb8b0',beard=dict(m=1,b=.3,c='#cfcac3'),f=TR),
 'f1':dict(g='f',age=.02,we=.45,skin=fy,ten=[1,.95,.91],suit='male_casualsuit03',col=dict(c='#e9d9cf',p='#2b3040'),shoe='shoes03',hair='long01',hc='#4a2c1a',brow='eyebrow004',f=[]),
 'f2':dict(g='f',age=.4,we=.58,skin=fm,ten=[.98,.92,.87],suit='male_casualsuit05',col=dict(j='#6b2f46',c='#e8dcd0',p='#2d2b36'),shoe='shoes03',hair='ponytail01',hc='#5a3a22',brow='eyebrow004',f=[]),
+'onur':dict(g='m',age=.38,mu=.55,we=.62,skin=Y1,ten=[.95,.89,.83],suit='male_casualsuit05',col=dict(j='#27405e',c='#eef1f4',p='#2b2e36'),shoe='shoes03',hair='short04',hc='#1d1511',beard=dict(b=.45,m=.55,c='#1d1511'),brow='eyebrow002',f=[('head/head-oval',.4),('nose/nose-hump-incr',.2)]),
+'mucahit':dict(g='m',age=.2,mu=.62,we=.52,skin=Y,ten=[.93,.85,.77],suit='male_casualsuit03',col=dict(c='#8c1f2c',p='#1f2530'),shoe='shoes01',hair='short02',hc='#100b08',beard=dict(m=.9,b=.18,c='#120c09'),brow='eyebrow006',f=TR+[('head/head-triangular',.4),('chin/chin-width-incr',.3)]),
+'ali':dict(g='m',age=.5,mu=.42,we=.86,skin=MD,ten=[.98,.91,.84],suit='male_casualsuit05',col=dict(j='#7a5a34',c='#cfe0d2',p='#4a443c'),shoe='shoes03',hair='short01',hc='#5b4a3e',beard=dict(m=.2,b=.12,c='#5b4a3e'),brow='eyebrow005',f=[('head/head-round',.8),('nose/nose-width2-incr',.5)]),
 'f3':dict(g='f',age=.85,we=.68,skin=fo,ten=[.97,.91,.85],suit='male_casualsuit05',col=dict(j='#3f4a5c',c='#cfc6b8',p='#33323a'),shoe='shoes03',scarf=1,hc='#8d8781',brow='eyebrow003',f=[])}
 sel=sys.argv[1:] or list(C)
 for k in sel:

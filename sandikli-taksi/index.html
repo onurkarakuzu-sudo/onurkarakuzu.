@@ -74,6 +74,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#140c22;font-family:
 #touch button.act{background:#ff3c8e}
 #radioBtn,#kasetBtn{position:fixed;right:18px;pointer-events:auto;font-family:inherit;font-size:16px;background:rgba(30,10,50,.6);color:#fff;border:2px solid #2de2e6;border-radius:6px;padding:4px 10px;cursor:pointer}
 #radioBtn{top:222px}#modsBtn{position:fixed;right:18px;top:294px;pointer-events:auto;font-family:inherit;font-size:16px;background:rgba(30,10,50,.6);color:#fff;border:2px solid #3dff8a;border-radius:6px;padding:4px 10px;cursor:pointer}
+#saveBtn{position:fixed;right:18px;top:330px;pointer-events:auto;font-family:inherit;font-size:16px;background:rgba(30,10,50,.6);color:#fff;border:2px solid #ffd400;border-radius:6px;padding:4px 10px;cursor:pointer}#cont{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:3px;padding:10px 32px;border:none;border-radius:6px;background:#3dff8a;color:#06301a;cursor:pointer;box-shadow:0 0 24px #3dff8a;margin-bottom:14px}#start.az{font-size:22px;padding:8px 26px;letter-spacing:2px;box-shadow:none}
 #muteBtn{pointer-events:auto;background:none;border:none;font-size:22px;cursor:pointer;vertical-align:middle;margin-left:6px}
 #tl{pointer-events:none}#radio{display:inline}
 #wanted{top:120px;left:50%;transform:translateX(-50%);font-size:34px;color:#fff;background:rgba(20,40,120,.7);padding:4px 18px;border:3px solid #3c7dff;border-radius:8px;display:none;animation:wb .5s steps(1) infinite}
@@ -91,7 +92,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#140c22;font-family:
 .bub.drv{background:#ffd400}.bub.drv::after{right:auto;left:26px}
 #todBtn{position:fixed;top:186px;right:18px;pointer-events:auto;font-family:inherit;font-size:16px;background:rgba(30,10,50,.6);color:#fff;border:2px solid #ffd400;border-radius:6px;padding:4px 10px;cursor:pointer}
 #camBtn{position:fixed;top:150px;right:18px;pointer-events:auto;font-family:inherit;font-size:16px;background:rgba(30,10,50,.6);color:#fff;border:2px solid #2de2e6;border-radius:6px;padding:4px 10px;cursor:pointer}
-@media (pointer:coarse){#meter{bottom:auto;top:12px;width:190px;transform:translateX(-50%) scale(.85)}#meter .mt-d{font-size:26px}#phone{bottom:auto;top:200px;right:12px;width:210px}#phone.small{width:180px}#area{bottom:auto;top:200px}#touch{display:flex}#miniwrap{width:130px;height:130px;bottom:auto;top:120px}#speed{left:auto;right:18px;bottom:auto;top:160px;font-size:40px}#msg{bottom:110px;font-size:15px}#camBtn{top:auto;bottom:100px;right:auto;left:30%;transform:translateX(-50%)}#todBtn{top:auto;bottom:100px;right:auto;left:70%;transform:translateX(-50%)}#radioBtn{top:120px;left:auto;right:18px}#kasetBtn{top:156px;right:18px}#modsBtn{top:192px}#wanted{top:auto;bottom:190px;font-size:22px}.bub{font-size:24px}}
+@media (pointer:coarse){#meter{bottom:auto;top:12px;width:190px;transform:translateX(-50%) scale(.85)}#meter .mt-d{font-size:26px}#phone{bottom:auto;top:200px;right:12px;width:210px}#phone.small{width:180px}#area{bottom:auto;top:200px}#touch{display:flex}#miniwrap{width:130px;height:130px;bottom:auto;top:120px}#speed{left:auto;right:18px;bottom:auto;top:160px;font-size:40px}#msg{bottom:110px;font-size:15px}#camBtn{top:auto;bottom:100px;right:auto;left:30%;transform:translateX(-50%)}#todBtn{top:auto;bottom:100px;right:auto;left:70%;transform:translateX(-50%)}#radioBtn{top:120px;left:auto;right:18px}#kasetBtn{top:156px;right:18px}#modsBtn{top:192px}#saveBtn{top:228px}#wanted{top:auto;bottom:190px;font-size:22px}.bub{font-size:24px}}
 </style></head><body>
 <canvas id="c"></canvas>
 <div class="hud" id="tl"><div id="radio">📻 Sandıklı FM 80.5 — Synthwave</div><button id="muteBtn" title="Teyp sesi (V)">🔊</button><div id="street">Sandıklı</div></div>
@@ -100,7 +101,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#140c22;font-family:
 <div class="hud" id="speed">0<small>km/sa</small></div>
 <div class="hud" id="job"><div class="l">YOLCU · HEDEF</div><div id="jobDest"></div><div id="jobRow"><span id="jobTime"></span><span id="jobDist"></span></div></div>
 <div id="phone"><div class="ph-top"><span>📶 Turkcell</span><span>🔋</span></div><div class="ph-scr"><div class="ph-icon">📞</div><div id="phName">—</div><div id="phStat">Gelen arama…</div><div id="phMsg"></div></div><div class="ph-btns"><button id="phYes">✆ CEVAPLA <small>(E)</small></button><button id="phNo">✕ REDDET <small>(Q)</small></button></div></div><div id="meter"><div class="mt-h"><span>TAKSİMETRE</span><span id="mStat">SERBEST</span></div><div class="mt-d"><small>₺</small><span id="mFare">250,00</span></div><div class="mt-f"><span id="mKm">0,00 km</span><span>Açılış 250 · km 75</span></div></div><div id="msg"></div><div id="area"></div><div id="big"></div>
-<button id="camBtn">KAMERA (C)</button><button id="radioBtn">📻 RADYO (R)</button><button id="modsBtn">⚙ MODLAR (M)</button><div class="hud" id="wanted">🚨 POLİS PEŞİNDE 🚨</div><div id="mods"><h3>MODLAR</h3><label><input type="checkbox" id="m_acil"> Ambulans, polis, itfaiye</label><label><input type="checkbox" id="m_polis"> Polis takibi (radar ve çarpma)</label><label><input type="checkbox" id="m_motor"> Serseri motorcular</label><label><input type="checkbox" id="m_tren"> Tren</label><hr><label><input type="checkbox" id="m_teyp"> Teyp sesi açık <small>(V)</small></label><label class="vol">Teyp ses düzeyi <input type="range" id="m_vol" min="0" max="100"> <b id="volv">70</b></label><label><input type="checkbox" id="m_motorSes"> Motor sesleri</label><button id="modsClose">TAMAM</button></div><label id="kasetBtn">🎵 KASET EKLE<input id="kaset" type="file" accept="audio/*" multiple hidden></label><div class="bub" id="bub1">GELDİ 500!</div><div class="bub drv" id="bub2">YOK ABEY<br>NERDEE 200!</div><button id="todBtn">☀ Otomatik (N)</button>
+<button id="camBtn">KAMERA (C)</button><button id="radioBtn">📻 RADYO (R)</button><button id="modsBtn">⚙ MODLAR (M)</button><button id="saveBtn">OYUNU KAYDET (K)</button><div class="hud" id="wanted">🚨 POLİS PEŞİNDE 🚨</div><div id="mods"><h3>MODLAR</h3><label><input type="checkbox" id="m_acil"> Ambulans, polis, itfaiye</label><label><input type="checkbox" id="m_polis"> Polis takibi (radar ve çarpma)</label><label><input type="checkbox" id="m_motor"> Serseri motorcular</label><label><input type="checkbox" id="m_tren"> Tren</label><hr><label><input type="checkbox" id="m_teyp"> Teyp sesi açık <small>(V)</small></label><label class="vol">Teyp ses düzeyi <input type="range" id="m_vol" min="0" max="100"> <b id="volv">70</b></label><label><input type="checkbox" id="m_motorSes"> Motor sesleri</label><button id="modsClose">TAMAM</button></div><label id="kasetBtn">🎵 KASET EKLE<input id="kaset" type="file" accept="audio/*" multiple hidden></label><div class="bub" id="bub1">GELDİ 500!</div><div class="bub drv" id="bub2">YOK ABEY<br>NERDEE 200!</div><button id="todBtn">☀ Otomatik (N)</button>
 <div id="touch"><div class="grp"><button data-k="ArrowLeft">◀</button><button data-k="ArrowRight">▶</button></div><div class="grp"><button data-k="Space">⤾</button><button data-k="ArrowDown">▼</button><button data-k="ArrowUp">▲</button></div></div>
 <div id="intro">
   <div class="logo">Sandıklı City</div>
@@ -110,6 +111,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#140c22;font-family:
     <b>C</b> kamera &nbsp; <b>N</b> gündüz/gece &nbsp; <b>R</b> radyo kanalı &nbsp; <b>T</b> sonraki şarkı &nbsp; <b>V</b> teyp sesi &nbsp; <b>M</b> modlar &nbsp; <b>E</b>/<b>Q</b> telefonu aç/reddet &nbsp; <b>P</b> duraklat<br>
     Arazi gerçek yükselti verisiyle; tren geçerken bariyerler iner. <b>🎵 Kaset ekle</b> ile kendi türkülerini çal.<br>Mavi ışıktaki yolcunun yanında dur → pembe hedefe zamanında götür → parayı kap.<br>Haritada: <span style="color:#2fbf71">●</span> cami &nbsp;<span style="color:#ff9a2e">●</span> okul &nbsp;<span style="color:#ff3b4e">●</span> hastane &nbsp;<span style="color:#3c7dff">●</span> resmi daire
   </div>
+  <button id="cont" hidden>KALDIĞIN YERDEN DEVAM</button>
   <button id="start" disabled>HARİTA YÜKLENİYOR…</button>
   <div class="credit">Harita: © OpenStreetMap katkıcıları (ODbL) — Sandıklı, Afyonkarahisar</div>
 </div>
@@ -2053,6 +2055,7 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyE') acceptCall();
   if (e.code === 'KeyQ' && call && call.stage === 'ring') declineCall(false);
   if (e.code === 'KeyM') toggleMods();
+  if (e.code === 'KeyK' && started) kaydetBtn();
   if (e.code === 'KeyT' && station === 2) playTrack(trackI + 1);
   if (e.code === 'KeyP') { paused = !paused; if (station === 2) paused ? audioEl.pause() : audioEl.play().catch(() => { }); }
   if (e.code === 'KeyN') setMode((todMode + 1) % 4);
@@ -2081,7 +2084,35 @@ syncMods();
 $('radioBtn').onclick = () => setStation((station + 1) % 4);
 $('todBtn').onclick = () => setMode((todMode + 1) % 4);
 $('camBtn').onclick = () => { camMode = (camMode + 1) % 3; toast('Kamera: ' + CAMS[camMode], 1200); };
-$('start').onclick = () => { $('intro').style.display = 'none'; paused = false; started = true; initAudio(); AC.resume(); toast('Mavi ışıklar yolcuları gösteriyor. Yanına git ve <b>dur</b>.', 5000); };
+// ====================== KAYIT (kaldığı yerden devam) ======================
+const SKEY = 'sandikli-taksi-kayit';
+const readSave = () => { try { const o = JSON.parse(localStorage.getItem(SKEY)); return o && o.v === 1 && [o.x, o.z, o.h, o.money].every(Number.isFinite) ? o : null; } catch (e) { return null; } };
+function saveGame() {
+  if (!started) return false;
+  const j = job && { n: job.poi.name, node: job.poi.node, hits: job.hits, phone: job.phone, odo: job.odo, steps: job.steps, meter: job.meter, dist: job.dist, time: job.time, t0: job.t0 };
+  try { localStorage.setItem(SKEY, JSON.stringify({ v: 1, x: P.x, z: P.z, h: P.h, damage: P.damage, money, trips, combo, gameMin, tod: todMode, cam: camMode, job: j })); return true; } catch (e) { return false; }
+}
+function loadGame(o) {
+  P.x = o.x; P.z = o.z; P.h = o.h; P.vx = P.vz = P.steer = P.y = P.jy = P.jv = 0; P.damage = o.damage || 0;
+  money = o.money; trips = o.trips || 0; combo = o.combo || 0; camMode = o.cam || 0;
+  setMode(o.tod || 0); if (Number.isFinite(o.gameMin)) gameMin = o.gameMin;
+  camPos.set(P.x - Math.sin(P.h) * 8, Hb(P.x, P.z) + 4, P.z - Math.cos(P.h) * 8); camLook.set(P.x, Hb(P.x, P.z) + 1, P.z);
+  while (waiting.length) scene.remove(waiting.pop().m);
+  for (let i = 0; i < 4; i++) spawnPassenger();
+  if (o.job) { const poi = DEST.find(p => p.node === o.job.node && p.name === o.job.n); if (poi) { const { n, node, ...k } = o.job; job = { poi, route: null, ...k }; updateRoute(); showDest(poi); } }
+}
+function begin() { $('intro').style.display = 'none'; paused = false; started = true; initAudio(); AC.resume(); }
+function kaydetBtn() { toast(saveGame() ? 'Oyun kaydedildi. Kapatsan da kaldığın yerden devam edersin.' : started ? 'Bu tarayıcı kayda izin vermiyor. Gizli sekmedeysen normal sekmede aç.' : 'Önce oyuna başla.', 3500); }
+$('saveBtn').onclick = (e) => { kaydetBtn(); e.target.blur(); };
+setInterval(() => { if (!paused) saveGame(); }, 5000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(); });
+addEventListener('pagehide', saveGame);
+let sure = false;
+$('start').onclick = () => {
+  if (readSave() && !sure) { sure = true; $('start').textContent = 'KAYIT SİLİNECEK, EMİN MİSİN?'; return; }
+  begin(); toast('Mavi ışıklar yolcuları gösteriyor. Yanına git ve <b>dur</b>.', 5000);
+};
+$('cont').onclick = () => { const o = readSave(); if (o) loadGame(o); begin(); toast(job ? `Kaldığın yerden devam. Yolcun arabada, hedef: <b>${job.poi.name}</b>` : 'Kaldığın yerden devam. Mavi ışıktaki yolcuya git.', 4500); };
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
 
 // ====================== FİZİK ======================
@@ -2365,11 +2396,20 @@ function frame(now) {
   schedMusic();
   $('pause').style.display = paused && started ? 'flex' : 'none';
 }
+function showDest(poi) {
+  destMarker.position.set(NX[poi.node], Hb(NX[poi.node], NZ[poi.node]) + 30, NZ[poi.node]); destMarker.visible = true;
+  destRing.position.set(NX[poi.node], Hb(NX[poi.node], NZ[poi.node]) + 0.45, NZ[poi.node]); destRing.visible = true;
+  if (destLabel) scene.remove(destLabel);
+  destLabel = iconLabel(poi.name, KIND[poi.kind] ? poi.kind : 'merkez', true); destLabel.scale.multiplyScalar(1.3); destLabel.material.depthTest = false; destLabel.renderOrder = 10;
+  destLabel.position.set(NX[poi.node], Hb(NX[poi.node], NZ[poi.node]) + 26, NZ[poi.node]); scene.add(destLabel);
+  arrow.visible = true;
+}
 function endJob() {
   job = null; arrow.visible = false; destMarker.visible = false; destRing.visible = false;
   if (destLabel) { scene.remove(destLabel); destLabel = null; }
 }
 requestAnimationFrame(frame);
 $('start').disabled = false; $('start').textContent = 'BAŞLA';
+if (readSave()) { $('cont').hidden = false; $('start').classList.add('az'); $('start').textContent = 'YENİ OYUN'; }
 window.__dbg = { PARKED, hitsBuilding, bNear, roadDist, groundY, BUS_PLAN, HOT, Hb, OFF, startCall, acceptCall, get call() { return call; }, specials, MODS, accident, setWanted, get wanted() { return wanted; }, railAt, S0, S1, train, crossings, PARKS, STORES, OVP, setStation, setMode: (m) => setMode(m), car, get destX() { return job ? NX[job.poi.node] : 0; }, get destZ() { return job ? NZ[job.poi.node] : 0; }, P, OFF, DEST, waiting, get job() { return job; }, get money() { return money; }, setCam(m) { camMode = m; } };
 </script></body></html>
