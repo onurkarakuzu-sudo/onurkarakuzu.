@@ -117,7 +117,7 @@ const dt=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},dn=
 function nextDate(){if(G.ri>=0&&REAL[G.ri+1]){G.ri++;G.date=REAL[G.ri][0];return 1}G.ri=-1;const x=dt(G.date);let gap=1;x.setDate(x.getDate()+1);if(x.getDay()===0){x.setDate(x.getDate()+1);gap=1.6}G.date=[x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-');return gap}
 
 const NEWS=[['Ons altına güvenli liman talebi geldi',.011,0,0],['ABD verisi güçlü geldi, ons geriledi',-.010,0,-.004],['Merkez bankalarının altın alımı sürüyor',.007,0,0],['Yatırımcı kâr satışına geçti, ons düştü',-.009,0,0],['Dolar kurunda talep arttı',0,.004,0],['Euro dolar karşısında toparlandı',.002,0,.006],['Kapalıçarşı sakin, fiyatlar yatay',0,0,0],['Avrupa verisi zayıf, euro geriledi',0,0,-.006]];
-const NAMES={k:['Gelin aba','Yenge','Bacınak','Kadın aba','Koca ana','Teyze'],e:['Dayı','Enişte','Bacanak','Amca','Hacı abi']};
+const NAMES={k:['Gelin aba','Yenge','Kadın aba','Koca ana','Teyze'],e:['Dayı','Enişte','Bacanak','Bacınak','Amca','Hacı abi']};
 const SK=['#f0c5a0','#e0ab82','#c98f66'],TOP=['#2f6f8f','#8b5a2b','#4b7f52','#c96f4a','#6c5b9c','#d8a13a','#3f5570'];
 function cust(){
  const kad=R()<.5,n=pick(kad?NAMES.k:NAMES.e),old=/Teyze|Koca ana|Amca|Hacı/.test(n),c={id:G.seq++,n,sp:{s:pick(SK),t:pick(TOP),h:kad?(old?'scarf':'long'):(old?'cap':'short'),o:old,m:kad?(old?'f3':pick(['f1','f2'])):old?'m3':pick(['m1','m2']),c:pick(['#ffffff','#e8dcc8','#cfd8e2','#e2c9c0','#d3dcc9'])},w:0,max:U(60,95),r:0};
