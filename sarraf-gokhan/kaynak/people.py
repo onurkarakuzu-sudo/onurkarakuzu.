@@ -126,7 +126,7 @@ def skin(file,ten,beard,v,s=2048):
     n=cv2.GaussianBlur(rng.normal(0,1,(s,s)),(0,0),1.1)*5+cv2.GaussianBlur(rng.normal(0,1,(s,s)),(0,0),9)*18;im+=n[...,None]*np.array([1,.8,.7])
     if beard:
         hd=v[[i for i in range(13380)]];mk=np.zeros((s,s),np.float32);hx=v[J['jaw____tail']].mean(0) if 'jaw____tail' in J else None
-        eye=v[J['eye.L____head']].mean(0);chin=v[J['jaw____tail']].mean(0);H=eye[1]-chin[1]
+        eye=v[J['eye.L____head']].mean(0);chin=v[J['jaw____tail']].mean(0);H=eye[1]-chin[1];ZS=.42*H
         def bw(p):
             x,yy,z=abs(p[0]),(eye[1]-p[1])/H,(eye[2]-p[2]);r=0
             if beard.get('b'):
@@ -134,11 +134,13 @@ def skin(file,ten,beard,v,s=2048):
                 r=np.clip((yy-lim)*5,0,1)*np.clip((1.16-yy)*7,0,1)*np.clip((1.35-z)*3,0,1)*beard['b']
                 if x<.27 and .60<yy<.86:r*=.12
             if beard.get('m') and x<.36:r=max(r,np.clip(1-abs(yy-(.60+x*.22))/.075,0,1)**.7*beard['m'])
+            if beard.get('s') and not(-.13<yy<.6 and z/H<1.12):
+                ust=-.34-.16*np.clip((z/H-.9)/.9,0,1);r=max(r,np.clip((yy-ust)*7,0,1)*np.clip((.52+.25*np.clip((z/H-1)/.7,0,1)-yy)*7,0,1)*np.clip((z-ZS)*6/H,0,1)*beard['s'])
             return r
         for g,f in F:
             if g!='body':continue
             c=np.mean([v[a] for a,_ in f],0)
-            if c[1]<chin[1]-1.2 or abs(c[0])>1.2 or c[1]>eye[1]:continue
+            if c[1]<chin[1]-1.2 or abs(c[0])>1.2 or (c[1]>eye[1] and not beard.get('s')):continue
             w=np.array([bw(v[a]) for a,_ in f],np.float32)
             if w.max()<=.01:continue
             uv=np.array([[VT[b][0]*s,(1-VT[b][1])*s] for _,b in f],np.float32)
@@ -224,10 +226,11 @@ def person(id,c):
         if g_!='body' or any(dele[a] for a,_ in f):continue
         tri+=[(f[0],f[1],f[2])]+([(f[0],f[2],f[3])] if len(f)==4 else [])
     R['parts']['skin']=pack(v,WM,VT,tri,off)
-    for nm,k in[('suit',cl[0])]+([('shoe',cl[1])] if len(cl)>1 else [])+[('eye',('eyes','HighPolyEyes')),('brow',('eyebrows',c.get('brow','eyebrow001'))),('lash',('eyelashes','Eyelashes01'))]+([('hair',('hair',c['hair']))] if c.get('hair') else [])+([('hat',('clothes','fedora'))] if c.get('hat') else []):
+    for nm,k in[('suit',cl[0])]+([('shoe',cl[1])] if len(cl)>1 else [])+[('eye',('eyes','HighPolyEyes')),('brow',('eyebrows',c.get('brow','eyebrow001'))),('lash',('eyelashes','Eyelashes01'))]+([('hair',('hair',c['hair']))] if c.get('hair') else [])+([('hat',('clothes','fedora'))] if c.get('hat') else [])+([('mus',('hair','Moustache'))] if c.get('mus') else []):
         q=px(*k);r,w=fit(q,v)
         if nm in('eye',):w=np.zeros_like(w);w[:,BN.index('hd')]=1
-        if nm in('hair','hat'):w=np.zeros_like(w);w[:,BN.index('hd')]=1
+        if nm in('hair','hat','mus'):w=np.zeros_like(w);w[:,BN.index('hd')]=1
+        if nm=='mus':m_=r.mean(0);r=(r-m_)*[1.32,1.5,1.12]+m_+[0,.0,.03]
         R['parts'][nm]=pack(r,w,q['uv'],q['tri'],off)
     jp={b:((v[J[B[HEAD[b]]['head']]].mean(0)+off)/10).round(4).tolist() for b in BN}
     # göz kapağı dönüş merkezi göz merkezi
@@ -261,13 +264,14 @@ def person(id,c):
     hc=c.get('hc','#2a1b13');T['eye']=webp(Image.open(P+f"proxies/eyes/HighPolyEyes/textures/{c.get('ey','brown')}_eye.png").resize((256,256)),88)
     T['brow']=webp(tintA('eyebrows',c.get('brow','eyebrow001'),hc,256,k=.8));T['lash']=webp(tintA('eyelashes','Eyelashes01','#120c0a',256))
     if c.get('hair'):T['hair']=webp(tintA('hair',c['hair'],hc),82)
+    if c.get('mus'):T['mus']=webp(tintA('hair','Moustache',hc,256),84)
     if c.get('hat'):T['hat']=jpg(Image.open(px('clothes','fedora')['dir']+'textures/'+[x for x in os.listdir(px('clothes','fedora')['dir']+'textures/') if x.endswith('.png')][0]).convert('RGB').resize((256,256)))
     if c.get('scarf'):T['scarf']=jpg(scarftex())
     R['t']=T;return R
 Y='young_caucasian_male/textures/young_lightskinned_male_diffuse2.png';Y1='young_caucasian_male/textures/young_lightskinned_male_diffuse.png';MD='middleage_caucasian_male/textures/middleage_lightskinned_male_diffuse.png';O='old_caucasian_male/textures/old_lightskinned_male_diffuse.png';fy='young_caucasian_female/textures/young_lightskinned_female_diffuse.png';fm='middleage_caucasian_female/textures/middleage_lightskinned_female_diffuse.png';fo='old_caucasian_female/textures/old_lightskinned_female_diffuse.png'
 TR=[('nose/nose-hump-incr',.45),('nose/nose-scale-vert-incr',.25)]
 C={
-'gokhan':dict(g='m',age=.18,mu=.72,we=.56,skin=Y1,ten=[.97,.92,.86],suit='male_elegantsuit01',shoe='shoes03',col=dict(c='#22252f',t='#7a5a12'),hair='short01',hc='#17100b',beard=dict(b=.62,m=.8,c='#1d130d'),brow='eyebrow002',f=TR+[('head/head-square',.45),('chin/chin-width-incr',.3)]),
+'gokhan':dict(g='m',age=.42,mu=.45,we=1.0,skin=MD,ten=[1.0,.94,.88],suit='male_elegantsuit01',shoe='shoes03',col=dict(c='#4b2560',t='#b08a2a'),hc='#1a110c',mus=1,beard=dict(b=.1,s=1,c='#1a110c'),brow='eyebrow009',f=[('head/head-round',.8),('head/head-fat-incr',.7),('head/head-scale-horiz-incr',.25),('cheek/l-cheek-volume-incr',.7),('cheek/r-cheek-volume-incr',.7),('chin/chin-width-incr',.4),('nose/nose-volume-incr',.35),('neck/neck-double-incr',1),('mouth/mouth-angles-up',.8)]),
 'muhammed':dict(g='m',age=.42,mu=.55,we=.68,skin=MD,ten=[.94,.88,.82],suit='male_elegantsuit01',shoe='shoes03',col=dict(c='#4b4d50',t='#5a1420'),hair='short04',hc='#15100d',beard=dict(b=.9,m=1,c='#17100c'),brow='eyebrow009',f=TR+[('head/head-round',.5),('nose/nose-width2-incr',.4)]),
 'kerim':dict(g='m',age=.0,mu=.5,we=.42,skin=Y,ten=[1,.95,.9],suit='male_elegantsuit01',shoe='shoes03',col=dict(c='#51463b',t='#26404a'),hair='short01',hc='#3b2416',beard=dict(m=.35,b=.22,c='#3b2416'),brow='eyebrow005',f=[('nose/nose-point-up',.3),('head/head-oval',.6)]),
 'okan':dict(g='m',age=.1,mu=.6,we=.5,skin=Y1,ten=[.92,.85,.78],suit='male_elegantsuit01',shoe='shoes03',col=dict(c='#2c3a36',t='#8a6a24'),hair='short02',hc='#120c09',beard=dict(b=.38,m=.5,c='#120c0a'),brow='eyebrow006',f=TR+[('head/head-rectangular',.5)]),
