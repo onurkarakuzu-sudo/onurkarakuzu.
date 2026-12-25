@@ -11,3 +11,13 @@ Sandıklı'nın gerçek haritasında (OpenStreetMap yolları ve binaları, SRTM 
 Oyna: https://onurkarakuzu-sudo.github.io/onurkarakuzu./sandikli-taksi/
 
 Harita verisi © OpenStreetMap katkıcıları (ODbL).
+
+# Sarraf Gökhan
+
+Sandıklı'da geçen 3 boyutlu kuyumcu dükkânı oyunu. Gerçek kurlarla altın ve döviz alıp satma, pazarlık, dolandırıcılar, fiyat verme antrenmanı ve gram altınla tutulan defter.
+
+Oyna: https://onurkarakuzu-sudo.github.io/onurkarakuzu./sarraf-gokhan/
+
+Oyunun tamamı `sarraf-gokhan/index.html` içindedir, değişiklikler orada yapılır. İnsan modelleri `kisi/`, modelleri üreten betikler `kaynak/` klasöründedir.
+
+Kurlar: Avrupa Merkez Bankası (Frankfurter), ons altın ve BIST 100: Yahoo Finance. İnsan modelleri MakeHuman topluluğunun açık modellerinden üretildi. Oyundaki makas, işçilik ve müşteriler kurgudur, yatırım tavsiyesi değildir.
