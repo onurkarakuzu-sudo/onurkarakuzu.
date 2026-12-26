@@ -21,3 +21,9 @@ Oyna: https://onurkarakuzu-sudo.github.io/onurkarakuzu./sarraf-gokhan/
 Oyunun tamamı `sarraf-gokhan/index.html` içindedir, değişiklikler orada yapılır. İnsan modelleri `kisi/`, modelleri üreten betikler `kaynak/` klasöründedir.
 
 Kurlar: Avrupa Merkez Bankası (Frankfurter), ons altın ve BIST 100: Yahoo Finance. İnsan modelleri MakeHuman topluluğunun açık modellerinden üretildi. Oyundaki makas, işçilik ve müşteriler kurgudur, yatırım tavsiyesi değildir.
+
+# Tavşan Kafe
+
+Çocuklar için 3 boyutlu tavşan kafe oyunu. Tarladan havuç toplama, tavşanları besleme ve kucağa alma, müşterilere servis. Dokunmatik ekranda oynanır.
+
+Oyna: https://onurkarakuzu-sudo.github.io/onurkarakuzu./tavsan-kafe/
